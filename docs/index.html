@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Piggy</title>
+    <link rel="manifest" href="manifest.webmanifest">
+
+<meta name="theme-color" content="#fff4f7">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="default">
+
+<link rel="apple-touch-icon"
+      href="assets/apple-touch-icon.png">
+
+<link rel="icon"
+      href="assets/icon-192.png">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -118,11 +132,26 @@
 
     <!-- Navigation -->
     <nav class="bottom-nav">
-        <button>Home</button>
-        <button>Activity</button>
-        <button>Analytics</button>
-        <button>Wallet</button>
-    </nav>
+    <button class="nav-btn active" data-page="home">
+        <span>⌂</span>
+        Home
+    </button>
+
+    <button class="nav-btn" data-page="activity">
+        <span>⇄</span>
+        Activity
+    </button>
+
+    <button class="nav-btn" data-page="analytics">
+        <span>◉</span>
+        Analytics
+    </button>
+
+    <button class="nav-btn" data-page="wallet">
+        <span>▣</span>
+        Wallet
+    </button>
+</nav>
 
     <script src="app.js"></script>
 

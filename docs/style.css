@@ -318,3 +318,32 @@ button {
 .bottom-nav button:hover {
     color: #b94e78;
 }
+/* Navigation update */
+.bottom-nav {
+    z-index: 100;
+}
+
+.bottom-nav .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    color: #a58b96;
+    font-weight: normal;
+}
+
+.nav-btn span {
+    font-size: 24px;
+}
+
+.bottom-nav .nav-btn.active {
+    background: #fbe1eb;
+    color: #b94e78;
+    font-weight: bold;
+}
+
+[hidden] {
+    display: none !important;
+}

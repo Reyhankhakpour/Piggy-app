@@ -240,6 +240,7 @@ function editTransaction(id) {
     let t = transactions.find(t => t.id === id);
 
     if (!t) return;
+    showPage("activity");
 
     editingId = id;
 
@@ -389,3 +390,82 @@ function drawChart() {
 resetForm();
 updateDashboard();
 showTransactions();
+// Page navigation
+function showPage(page) {
+
+    let pages = {
+        home: [
+            ".balance-card",
+            ".summary",
+            ".transactions"
+        ],
+
+        activity: [
+            ".add-card",
+            ".transactions"
+        ],
+
+        analytics: [
+            ".chart-card"
+        ],
+
+        wallet: [
+            ".balance-card",
+            ".bank-card"
+        ]
+    };
+
+    let sections = document.querySelectorAll("main > section");
+
+    for (let section of sections) {
+        section.hidden = true;
+    }
+
+    for (let selector of pages[page]) {
+        document.querySelector(selector).hidden = false;
+    }
+
+    let buttons = document.querySelectorAll(".nav-btn");
+
+    for (let button of buttons) {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    }
+
+    window.scrollTo(0, 0);
+
+    if (page === "analytics") {
+        drawChart();
+    }
+}
+
+// Navigation buttons
+document.querySelectorAll(".nav-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+        showPage(button.dataset.page);
+    });
+
+});
+
+// Open Home by default
+showPage("home");
+// Register Service Worker
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./sw.js")
+
+            .then(function() {
+                console.log("Piggy Service Worker registered!");
+            })
+
+            .catch(function(error) {
+                console.log("Registration failed:", error);
+            });
+
+    });
+}
