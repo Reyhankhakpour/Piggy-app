@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Piggy</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <p>Welcome back ♡</p>
+        <h1>Piggy 🐷</h1>
+    </header>
+
+    <main>
+
+        <!-- Total Balance -->
+        <section class="balance-card">
+            <p>Total Balance</p>
+            <h2 id="balance">₺0.00</h2>
+            <span>My personal wallet</span>
+        </section>
+
+        <!-- Income and Expenses -->
+        <section class="summary">
+
+            <div class="income-card">
+                <p>Income</p>
+                <h2 id="income">₺0.00</h2>
+            </div>
+
+            <div class="expense-card">
+                <p>Expenses</p>
+                <h2 id="expenses">₺0.00</h2>
+            </div>
+
+        </section>
+
+        <!-- Spending Chart -->
+        <section class="chart-card">
+            <h3>Spending Overview</h3>
+            <canvas id="expenseChart"></canvas>
+        </section>
+
+        <!-- Bank Account -->
+        <section class="bank-card">
+            <h3>Bank Accounts</h3>
+            <p>Ziraat Bankası</p>
+            <span id="bankStatus">Not connected</span>
+
+            <button id="connectBank">Connect Bank</button>
+        </section>
+
+<section class="add-card">
+    <h3>Add Transaction</h3>
+
+    <form id="transactionForm">
+
+        <input type="text" id="transactionName"
+               placeholder="Transaction name" required>
+
+        <input type="number" id="transactionAmount"
+               placeholder="Amount (₺)" min="0.01"
+               step="0.01" required>
+
+        <select id="transactionType">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+        </select>
+
+        <select id="transactionCategory">
+            <option value="Food">Food</option>
+            <option value="Groceries">Groceries</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Salary">Salary</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">+ Add Transaction</button>
+
+    </form>
+</section>
+
+
+        <!-- Recent Transactions -->
+        <section class="transactions">
+            <h3>Recent Transactions</h3>
+
+            <div id="transactionList">
+                <p>No transactions yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigation -->
+    <nav class="bottom-nav">
+        <button>Home</button>
+        <button>Activity</button>
+        <button>Analytics</button>
+        <button>Wallet</button>
+    </nav>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

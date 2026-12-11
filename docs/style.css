@@ -1,0 +1,275 @@
+
+/* General settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff4f7;
+    color: #49333d;
+    max-width: 480px;
+    margin: auto;
+    padding: 24px 20px 100px;
+}
+
+/* Header */
+header {
+    margin-bottom: 25px;
+}
+
+header p {
+    color: #a67c8c;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+header h1 {
+    color: #b94e78;
+    font-size: 32px;
+}
+
+/* Total balance */
+.balance-card {
+    background: linear-gradient(135deg, #efa4bd, #d96b98);
+    color: white;
+    padding: 25px;
+    border-radius: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px #e7a0b740;
+}
+
+.balance-card h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.balance-card span {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* Income and expenses */
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.income-card,
+.expense-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px #00000005;
+}
+
+.income-card h2 {
+    color: #4c9c7c;
+    margin-top: 10px;
+}
+
+.expense-card h2 {
+    color: #d96b98;
+    margin-top: 10px;
+}
+
+.summary p {
+    color: #947582;
+    font-size: 14px;
+}
+
+/* Dashboard cards */
+.chart-card,
+.bank-card,
+.transactions {
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 15px #00000005;
+}
+
+h3 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+/* Chart */
+#expenseChart {
+    display: block;
+    max-width: 100%;
+    margin: auto;
+}
+
+/* Bank account */
+.bank-card p {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#bankStatus {
+    color: #a58b96;
+    font-size: 13px;
+}
+
+/* Buttons */
+button {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#connectBank {
+    display: block;
+    width: 100%;
+    background: #fbe1eb;
+    color: #b94e78;
+    padding: 13px;
+    border-radius: 12px;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+#connectBank:hover {
+    background: #f4c5d7;
+}
+
+/* Transactions */
+#transactionList {
+    color: #a58b96;
+    font-size: 14px;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 10px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -4px 20px #00000008;
+}
+
+.bottom-nav button {
+    background: transparent;
+    color: #a58b96;
+    font-size: 13px;
+}
+
+.bottom-nav button:first-child {
+    color: #b94e78;
+    font-weight: bold;
+}
+
+.bottom-nav button:hover {
+    color: #b94e78;
+}
+
+/* Transaction items */
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f5e5ec;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-item strong {
+    color: #49333d;
+    font-size: 15px;
+}
+
+.transaction-item p {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #a58b96;
+}
+
+.transaction-item .income {
+    color: #4c9c7c;
+    font-weight: bold;
+}
+
+.transaction-item .expense {
+    color: #d96b98;
+    font-weight: bold;
+}
+
+/* Add Transaction */
+.add-card {
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+}
+
+#transactionForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#transactionForm input,
+#transactionForm select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #efdce5;
+    border-radius: 12px;
+    background: #fff8fa;
+    color: #49333d;
+    font-size: 14px;
+    outline: none;
+}
+
+#transactionForm input:focus,
+#transactionForm select:focus {
+    border-color: #d96b98;
+}
+
+#transactionForm button {
+    background: #d96b98;
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+#transactionForm button:hover {
+    background: #b94e78;
+}
+.transaction-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.delete-btn {
+    background: #fce4ec;
+    color: #b94e78;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.delete-btn:hover {
+    background: #d96b98;
+    color: white;
+}
+
