@@ -12,7 +12,6 @@
 
 <body>
 
-    <!-- Header -->
     <header>
         <p>Welcome back ♡</p>
         <h1>Piggy 🐷</h1>
@@ -45,7 +44,11 @@
         <!-- Spending Chart -->
         <section class="chart-card">
             <h3>Spending Overview</h3>
-            <canvas id="expenseChart"></canvas>
+
+            <canvas id="expenseChart" width="280" height="280"
+                    aria-label="Expense breakdown"></canvas>
+
+            <div id="chartLegend"></div>
         </section>
 
         <!-- Bank Account -->
@@ -57,38 +60,50 @@
             <button id="connectBank">Connect Bank</button>
         </section>
 
-<section class="add-card">
-    <h3>Add Transaction</h3>
+        <!-- Add and Edit Transaction -->
+        <section class="add-card">
 
-    <form id="transactionForm">
+            <h3 id="formTitle">Add Transaction</h3>
 
-        <input type="text" id="transactionName"
-               placeholder="Transaction name" required>
+            <form id="transactionForm">
 
-        <input type="number" id="transactionAmount"
-               placeholder="Amount (₺)" min="0.01"
-               step="0.01" required>
+                <input type="text" id="transactionName"
+                       placeholder="Transaction name" required>
 
-        <select id="transactionType">
-            <option value="expense">Expense</option>
-            <option value="income">Income</option>
-        </select>
+                <input type="number" id="transactionAmount"
+                       placeholder="Amount (₺)" min="0.01"
+                       step="0.01" required>
 
-        <select id="transactionCategory">
-            <option value="Food">Food</option>
-            <option value="Groceries">Groceries</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Transport">Transport</option>
-            <option value="Bills">Bills</option>
-            <option value="Salary">Salary</option>
-            <option value="Other">Other</option>
-        </select>
+                <select id="transactionType">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
 
-        <button type="submit">+ Add Transaction</button>
+                <select id="transactionCategory">
+                    <option value="Food">Food</option>
+                    <option value="Groceries">Groceries</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
 
-    </form>
-</section>
+                <label for="transactionDate">Transaction date</label>
 
+                <input type="date" id="transactionDate" required>
+
+                <button type="submit" id="submitTransaction">
+                    + Add Transaction
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Cancel edit
+                </button>
+
+            </form>
+
+        </section>
 
         <!-- Recent Transactions -->
         <section class="transactions">
